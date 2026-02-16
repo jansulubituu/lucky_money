@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Chúc Mừng Năm Mới 2026 - Tết Xuân Bính Ngọ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red: #d4213d;
+            --red-dark: #a0102a;
+            --red-deeper: #6e0a1e;
+            --gold: #ffd700;
+            --gold-dark: #c5a100;
+            --gold-light: #fff4b0;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: radial-gradient(ellipse at 50% 30%, #d4213d 0%, #a0102a 50%, #6e0a1e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== FIREWORKS ===== */
+        #fireworks {
+            position: fixed; inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== DECORATIONS ===== */
+        .deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-4deg) translateY(0); }
+            50% { transform: rotate(4deg) translateY(-6px); }
+        }
+
+        .lantern {
+            width: 48px;
+            text-align: center;
+        }
+        .lantern-string {
+            width: 2px;
+            height: 20px;
+            background: var(--gold-dark);
+            margin: 0 auto;
+        }
+        .lantern-body {
+            width: 48px;
+            height: 60px;
+            background: radial-gradient(ellipse at 40% 30%, #ff6b6b, var(--red));
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 100, 60, 0.5), inset 0 -8px 16px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lantern-body::before, .lantern-body::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        .lantern-body::before { top: -4px; }
+        .lantern-body::after { bottom: -4px; }
+        .lantern-char {
+            color: var(--gold);
+            font-size: 20px;
+            font-weight: 900;
+        }
+        .lantern-tassel {
+            width: 2px;
+            height: 16px;
+            background: var(--gold-dark);
+            margin: 0 auto;
+            border-radius: 0 0 2px 2px;
+        }
+
+        .deco-tl { top: 5%; left: 4%; }
+        .deco-tr { top: 5%; right: 4%; animation-delay: 1.2s; }
+        .deco-bl { bottom: 8%; left: 5%; animation-delay: 0.6s; }
+        .deco-br { bottom: 8%; right: 5%; animation-delay: 1.8s; }
+
+        .blossom {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            font-size: 28px;
+            opacity: 0.7;
+            animation: bloom 5s ease-in-out infinite;
+        }
+        .blossom-1 { top: 18%; left: 10%; animation-delay: 0s; }
+        .blossom-2 { top: 14%; right: 9%; animation-delay: 1.5s; }
+        .blossom-3 { bottom: 18%; left: 8%; animation-delay: 3s; }
+        .blossom-4 { bottom: 14%; right: 10%; animation-delay: 0.8s; }
+
+        @keyframes bloom {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+            50% { transform: scale(1.15) rotate(10deg); opacity: 1; }
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .main {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .title {
+            font-size: clamp(1.4rem, 5vw, 2.6rem);
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.35), 0 0 30px rgba(255,215,0,0.25);
+            line-height: 1.25;
+            margin-bottom: clamp(20px, 5vh, 36px);
+        }
+
+        /* ===== ENVELOPE ===== */
+        #envelope-phase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+        .envelope-wrapper:hover { transform: scale(1.06); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .envelope-body {
+            width: clamp(180px, 50vw, 240px);
+            height: clamp(280px, 75vw, 370px);
+            background: linear-gradient(170deg, #ef4444 0%, #dc2626 40%, #b91c1c 100%);
+            border-radius: 12px;
+            position: relative;
+            box-shadow:
+                0 4px 0 0 #991b1b,
+                0 20px 50px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+            overflow: visible;
+        }
+
+        /* Gold border frame inside */
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Gold seal circle */
+        .envelope-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(70px, 20vw, 90px);
+            height: clamp(70px, 20vw, 90px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff9c4, var(--gold), var(--gold-dark));
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3), 0 0 20px rgba(255,215,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+        }
+        .envelope-seal span {
+            font-size: clamp(36px, 10vw, 48px);
+            color: var(--red-dark);
+            font-weight: 900;
+        }
+
+        /* Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 42%;
+            background: linear-gradient(170deg, #f87171, #ef4444 50%, #dc2626);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 5;
+            border-radius: 12px 12px 0 0;
+        }
+        .envelope-flap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-radius: 12px 12px 0 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 40%);
+        }
+
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Shimmer overlay */
+        .envelope-shimmer {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            background: linear-gradient(
+                105deg,
+                transparent 40%,
+                rgba(255,255,255,0.12) 45%,
+                rgba(255,255,255,0.2) 50%,
+                rgba(255,255,255,0.12) 55%,
+                transparent 60%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .envelope-hint {
+            margin-top: clamp(16px, 4vh, 24px);
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            color: var(--gold-light);
+            opacity: 0.85;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 0.4; }
+        }
+
+        /* ===== RECEIVE BUTTON ===== */
+        .receive-btn {
+            display: none;
+            margin-top: clamp(20px, 5vh, 32px);
+            padding: clamp(14px, 3.5vw, 20px) clamp(32px, 9vw, 52px);
+            font-size: clamp(1.05rem, 3.5vw, 1.4rem);
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--red-deeper);
+            background: linear-gradient(180deg, #ffe066, var(--gold), #e6b800);
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b8860b, 0 8px 24px rgba(0,0,0,0.35);
+            transition: transform 0.15s, box-shadow 0.15s;
+            animation: pulse-btn 2s ease-in-out infinite;
+            min-height: 48px;
+        }
+        .receive-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #b8860b, 0 12px 30px rgba(0,0,0,0.4);
+        }
+        .receive-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b8860b, 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { box-shadow: 0 4px 0 #b8860b, 0 8px 24px rgba(0,0,0,0.35); }
+            50% { box-shadow: 0 4px 0 #b8860b, 0 8px 24px rgba(0,0,0,0.35), 0 0 24px rgba(255,215,0,0.5); }
+        }
+
+        /* ===== SPIN WHEEL ===== */
+        .wheel-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(20px, 5vh, 32px);
+            width: 100%;
+        }
+
+        .wheel-outer {
+            position: relative;
+            width: clamp(260px, 72vw, 340px);
+            height: clamp(260px, 72vw, 340px);
+            border-radius: 50%;
+            padding: 10px;
+            background: conic-gradient(from 0deg, var(--gold), #fffacd, var(--gold), #b8860b, var(--gold), #fffacd, var(--gold));
+            box-shadow: 0 0 24px rgba(255,215,0,0.4), 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .wheel-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .wheel-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 12;
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 28px solid var(--gold);
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4));
+        }
+
+        .wheel-center-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(54px, 16vw, 68px);
+            height: clamp(54px, 16vw, 68px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff9c4, var(--gold), var(--gold-dark));
+            border: 3px solid var(--red-dark);
+            z-index: 11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: clamp(0.65rem, 2vw, 0.8rem);
+            color: var(--red-dark);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .spin-btn {
+            padding: clamp(12px, 3vw, 16px) clamp(36px, 12vw, 56px);
+            font-size: clamp(1.05rem, 3vw, 1.3rem);
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: #fff;
+            background: linear-gradient(180deg, var(--red), var(--red-dark));
+            border: 3px solid var(--gold);
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--red-deeper), 0 8px 24px rgba(0,0,0,0.35);
+            transition: transform 0.15s, box-shadow 0.15s;
+            min-height: 48px;
+        }
+        .spin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--red-deeper), 0 12px 30px rgba(0,0,0,0.4);
+        }
+        .spin-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--red-deeper), 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .spin-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== POPUP ===== */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .popup-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup {
+            background: linear-gradient(180deg, #fffde7, #fff9c4, #ffd700);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: clamp(28px, 7vw, 44px) clamp(24px, 6vw, 40px);
+            text-align: center;
+            max-width: min(400px, 90vw);
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: popBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popBounce {
+            0% { transform: scale(0.4) translateY(40px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .popup-icon {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            margin-bottom: 8px;
+        }
+        .popup h2 {
+            color: var(--red-dark);
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .popup p {
+            font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+            color: #5a3e00;
+        }
+        .popup .amount {
+            font-size: clamp(1.8rem, 6vw, 2.4rem);
+            font-weight: 900;
+            color: var(--red);
+            margin: 12px 0 4px;
+            text-shadow: 0 2px 6px rgba(196, 30, 58, 0.3);
+        }
+
+        .popup-close {
+            margin-top: 20px;
+            padding: 12px 36px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--red-dark);
+            transition: transform 0.15s;
+            min-height: 44px;
+        }
+        .popup-close:hover { transform: translateY(-1px); }
+        .popup-close:active { transform: translateY(1px); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 400px) {
+            .lantern-body { width: 36px; height: 46px; }
+            .lantern-char { font-size: 15px; }
+            .lantern-body::before, .lantern-body::after { width: 18px; height: 6px; }
+            .blossom { font-size: 20px; }
+        }
+
+        @media (max-height: 600px) {
+            .title { margin-bottom: 12px; }
+            .envelope-body { height: clamp(200px, 50vh, 280px); }
+            .envelope-hint { margin-top: 10px; }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            .main { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 700px; }
+            .title { width: 100%; margin-bottom: 8px; font-size: 1.2rem; }
+            .envelope-body { width: 130px; height: 200px; }
+            .envelope-seal { width: 50px; height: 50px; }
+            .envelope-seal span { font-size: 26px; }
+            .wheel-outer { width: 200px; height: 200px; padding: 6px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworks"></canvas>
+
+    <!-- Lanterns -->
+    <div class="deco deco-tl">
+        <div class="lantern">
+            <div class="lantern-string"></div>
+            <div class="lantern-body"><span class="lantern-char">福</span></div>
+            <div class="lantern-tassel"></div>
+        </div>
+    </div>
+    <div class="deco deco-tr">
+        <div class="lantern">
+            <div class="lantern-string"></div>
+            <div class="lantern-body"><span class="lantern-char">春</span></div>
+            <div class="lantern-tassel"></div>
+        </div>
+    </div>
+    <div class="deco deco-bl">
+        <div class="lantern">
+            <div class="lantern-string"></div>
+            <div class="lantern-body"><span class="lantern-char">喜</span></div>
+            <div class="lantern-tassel"></div>
+        </div>
+    </div>
+    <div class="deco deco-br">
+        <div class="lantern">
+            <div class="lantern-string"></div>
+            <div class="lantern-body"><span class="lantern-char">財</span></div>
+            <div class="lantern-tassel"></div>
+        </div>
+    </div>
+
+    <!-- Blossoms -->
+    <div class="blossom blossom-1">🌸</div>
+    <div class="blossom blossom-2">🌺</div>
+    <div class="blossom blossom-3">🌸</div>
+    <div class="blossom blossom-4">🌺</div>
+
+    <div class="main">
+        <h1 class="title">Chúc Mừng Năm Mới 2026 🎉</h1>
+
+        <!-- Phase 1: Envelope -->
+        <div id="envelope-phase">
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <div class="envelope-body">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal"><span>福</span></div>
+                    <div class="envelope-shimmer"></div>
+                </div>
+            </div>
+            <p class="envelope-hint" id="envelope-hint">Nhấn vào phong bao để mở</p>
+            <button class="receive-btn" id="receive-btn">Nhận lì xì 🧧</button>
+        </div>
+
+        <!-- Phase 2: Wheel -->
+        <div class="wheel-section" id="wheel-section">
+            <div class="wheel-outer">
+                <div class="wheel-pointer"></div>
+                <div class="wheel-inner">
+                    <canvas class="wheel-canvas" id="wheel-canvas"></canvas>
+                    <div class="wheel-center-btn">QUAY</div>
+                </div>
+            </div>
+            <button class="spin-btn" id="spin-btn">🎡 Quay ngay!</button>
+        </div>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup-overlay" id="popup-overlay">
+        <div class="popup">
+            <div class="popup-icon">🎊</div>
+            <h2>Chúc mừng bạn!</h2>
+            <p>Bạn đã nhận được lì xì</p>
+            <p class="amount">1.000.000đ</p>
+            <p>Chúc bạn năm mới an khang thịnh vượng! 🎆</p>
+            <button class="popup-close" id="popup-close">Tuyệt vời!</button>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        /* ===== SOUND ENGINE (Web Audio API) ===== */
+        let audioCtx;
+        function getAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            return audioCtx;
+        }
+
+        function playTone(freq, duration, type = 'sine', vol = 0.15) {
+            const ctx = getAudio();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(vol, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + duration);
+        }
+
+        function sfxOpenEnvelope() {
+            playTone(523, 0.12, 'sine', 0.18);
+            setTimeout(() => playTone(659, 0.12, 'sine', 0.18), 80);
+            setTimeout(() => playTone(784, 0.2, 'sine', 0.2), 160);
+        }
+
+        function sfxClick() {
+            playTone(800, 0.06, 'square', 0.08);
+        }
+
+        function sfxSpinTick() {
+            playTone(1200, 0.03, 'square', 0.06);
+        }
+
+        function sfxWin() {
+            const notes = [523, 659, 784, 1047];
+            notes.forEach((f, i) => {
+                setTimeout(() => playTone(f, 0.25, 'sine', 0.2), i * 120);
+            });
+            setTimeout(() => {
+                playTone(1047, 0.5, 'triangle', 0.15);
+                playTone(1319, 0.5, 'triangle', 0.12);
+            }, notes.length * 120);
+        }
+
+        function sfxFirework() {
+            const ctx = getAudio();
+            const bufferSize = ctx.sampleRate * 0.15;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+            }
+            const src = ctx.createBufferSource();
+            const gain = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'highpass';
+            filter.frequency.value = 2000;
+            src.buffer = buffer;
+            gain.gain.setValueAtTime(0.06, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            src.start();
+        }
+
+        /* ===== FIREWORKS ===== */
+        const cv = document.getElementById('fireworks');
+        const c = cv.getContext('2d');
+        let particles = [];
+
+        function resize() { cv.width = innerWidth; cv.height = innerHeight; }
+        resize();
+        addEventListener('resize', resize);
+
+        function boom() {
+            const x = Math.random() * cv.width;
+            const y = cv.height * 0.15 + Math.random() * cv.height * 0.5;
+            const palette = ['#ffd700','#ff6b6b','#fff','#ffeb3b','#ff9ff3','#48dbfb'];
+            const col = palette[Math.random() * palette.length | 0];
+            for (let i = 0; i < 40; i++) {
+                const a = (Math.PI * 2 / 40) * i + (Math.random() - 0.5) * 0.3;
+                const s = 1.5 + Math.random() * 2.5;
+                particles.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, color: col, life: 1 });
+            }
+        }
+
+        function drawFireworks() {
+            c.clearRect(0, 0, cv.width, cv.height);
+            particles = particles.filter(p => {
+                p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life -= 0.015;
+                if (p.life <= 0) return false;
+                c.globalAlpha = p.life;
+                c.fillStyle = p.color;
+                c.beginPath();
+                c.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                c.fill();
+                return true;
+            });
+            c.globalAlpha = 1;
+            if (Math.random() < 0.025) {
+                boom();
+                if (audioCtx && Math.random() < 0.4) sfxFirework();
+            }
+            requestAnimationFrame(drawFireworks);
+        }
+        drawFireworks();
+
+        /* ===== ENVELOPE ===== */
+        const wrapper = document.getElementById('envelope-wrapper');
+        const hint = document.getElementById('envelope-hint');
+        const receiveBtn = document.getElementById('receive-btn');
+        const envelopePhase = document.getElementById('envelope-phase');
+        const wheelSection = document.getElementById('wheel-section');
+        let opened = false;
+
+        wrapper.addEventListener('click', () => {
+            if (opened) return;
+            opened = true;
+            sfxOpenEnvelope();
+            wrapper.classList.add('opened');
+            wrapper.style.animation = 'none';
+            hint.style.display = 'none';
+            setTimeout(() => { receiveBtn.style.display = 'inline-block'; }, 600);
+        });
+
+        receiveBtn.addEventListener('click', () => {
+            sfxClick();
+            envelopePhase.style.display = 'none';
+            wheelSection.style.display = 'flex';
+            drawWheel();
+        });
+
+        /* ===== SPIN WHEEL (Canvas) ===== */
+        const amounts = ['5.000đ','10.000đ','20.000đ','50.000đ','100.000đ','200.000đ','500.000đ','1.000.000đ'];
+        const segColors = ['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6','#ec4899','#dc2626'];
+        const N = amounts.length;
+        const arc = (Math.PI * 2) / N;
+
+        const wheelCv = document.getElementById('wheel-canvas');
+        const wc = wheelCv.getContext('2d');
+        let currentAngle = 0;
+
+        function drawWheel() {
+            const inner = wheelCv.parentElement;
+            const rect = inner.getBoundingClientRect();
+            const size = Math.round(rect.width);
+            const dpr = window.devicePixelRatio || 1;
+            wheelCv.width = size * dpr;
+            wheelCv.height = size * dpr;
+            wheelCv.style.width = size + 'px';
+            wheelCv.style.height = size + 'px';
+            wc.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const cx = size / 2, cy = size / 2, r = size / 2 - 1;
+
+            wc.clearRect(0, 0, size, size);
+            for (let i = 0; i < N; i++) {
+                const startA = currentAngle + i * arc;
+                const endA = startA + arc;
+
+                wc.beginPath();
+                wc.moveTo(cx, cy);
+                wc.arc(cx, cy, r, startA, endA);
+                wc.closePath();
+                wc.fillStyle = segColors[i];
+                wc.fill();
+                wc.strokeStyle = 'rgba(255,255,255,0.3)';
+                wc.lineWidth = 1.5;
+                wc.stroke();
+
+                wc.save();
+                wc.translate(cx, cy);
+                wc.rotate(startA + arc / 2);
+                wc.fillStyle = '#fff';
+                wc.font = `bold ${Math.max(11, r * 0.09)}px 'Be Vietnam Pro', sans-serif`;
+                wc.textAlign = 'center';
+                wc.textBaseline = 'middle';
+                wc.shadowColor = 'rgba(0,0,0,0.4)';
+                wc.shadowBlur = 3;
+                wc.fillText(amounts[i], r * 0.62, 0);
+                wc.restore();
+            }
+
+            wc.beginPath();
+            wc.arc(cx, cy, r, 0, Math.PI * 2);
+            wc.strokeStyle = 'rgba(255,255,255,0.2)';
+            wc.lineWidth = 2;
+            wc.stroke();
+        }
+
+        const spinBtn = document.getElementById('spin-btn');
+        const popupOverlay = document.getElementById('popup-overlay');
+        const popupClose = document.getElementById('popup-close');
+        let spinning = false;
+
+        spinBtn.addEventListener('click', () => {
+            if (spinning) return;
+            spinning = true;
+            spinBtn.disabled = true;
+            sfxClick();
+
+            const targetIndex = 7;
+            const targetCenter = -Math.PI / 2 - (targetIndex * arc + arc / 2);
+            const extraRotations = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+            const jitter = (Math.random() - 0.5) * arc * 0.3;
+            const finalAngle = extraRotations + targetCenter + jitter;
+
+            const overshootDir = Math.random() < 0.5 ? 1 : -1;
+            const overshootAmount = arc * (0.35 + Math.random() * 0.45);
+            const overshootAngle = finalAngle + overshootDir * overshootAmount;
+
+            const spinDuration = 3200 + Math.random() * 1200;
+            const settleDuration = 900 + Math.random() * 400;
+            const pauseDuration = 250;
+            const totalDuration = spinDuration + pauseDuration + settleDuration;
+
+            const startAngle = currentAngle;
+            const startTime = performance.now();
+            let lastSegIdx = -1;
+            let phase = 'spin';
+
+            function easeOutQuart(t) {
+                return 1 - Math.pow(1 - t, 4);
+            }
+
+            function easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            function animate(now) {
+                const elapsed = now - startTime;
+
+                if (elapsed < spinDuration) {
+                    phase = 'spin';
+                    const t = elapsed / spinDuration;
+                    currentAngle = startAngle + (overshootAngle - startAngle) * easeOutQuart(t);
+                } else if (elapsed < spinDuration + pauseDuration) {
+                    phase = 'pause';
+                    currentAngle = overshootAngle;
+                } else {
+                    phase = 'settle';
+                    const t = Math.min(1, (elapsed - spinDuration - pauseDuration) / settleDuration);
+                    currentAngle = overshootAngle + (finalAngle - overshootAngle) * easeInOutCubic(t);
+                }
+
+                drawWheel();
+
+                const normAngle = ((currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+                const segIdx = Math.floor(normAngle / arc) % N;
+                if (segIdx !== lastSegIdx) {
+                    sfxSpinTick();
+                    lastSegIdx = segIdx;
+                }
+
+                if (elapsed < totalDuration) {
+                    requestAnimationFrame(animate);
+                } else {
+                    currentAngle = finalAngle;
+                    drawWheel();
+                    spinning = false;
+                    spinBtn.disabled = false;
+                    setTimeout(() => {
+                        sfxWin();
+                        popupOverlay.classList.add('show');
+                    }, 300);
+                }
+            }
+            requestAnimationFrame(animate);
+        });
+
+        popupClose.addEventListener('click', () => popupOverlay.classList.remove('show'));
+        popupOverlay.addEventListener('click', e => {
+            if (e.target === popupOverlay) popupOverlay.classList.remove('show');
+        });
+
+        addEventListener('resize', () => { if (wheelSection.style.display === 'flex') drawWheel(); });
+    })();
+    </script>
+</body>
+</html>
